@@ -95,3 +95,5 @@ main { max-width: 680px; margin: 0 auto; padding: .9rem .8rem 4rem; }
 
 .durum { position: fixed; left: 50%; bottom: max(1rem, env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--yuzey2); border: 1px solid var(--cizgi); border-radius: 999px; padding: .5rem 1rem; font-size: .88rem; margin: 0; opacity: 0; transition: opacity .2s; pointer-events: none; }
 .durum.gorunur { opacity: 1; }
+.bilgi-notu { display: flex; gap: .5rem; align-items: flex-start; margin: 0 0 .9rem; padding: .7rem .9rem; border-radius: 12px; background: #16253a; border: 1px solid #1b64be; font-size: .9rem; }
+.logo-ikon { display: block; margin: 0 auto; border-radius: 22px; }

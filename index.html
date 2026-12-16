@@ -6,10 +6,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://apis.google.com; connect-src https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://saglik-takip-13011.firebaseapp.com https://accounts.google.com; img-src 'self' data:; style-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#141414">
-<title>Sağlık Takip</title>
+<meta name="theme-color" content="#151a3a">
+<title>Sena Healthcare</title>
 <link rel="stylesheet" href="stil.css">
 <link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Sena Health">
 <link rel="manifest" href="manifest.webmanifest">
 <script type="module" src="app.js"></script>
 </head>
@@ -17,8 +20,8 @@
 
 <section id="ekran-giris" class="ekran merkez" hidden>
   <div class="kart dar">
-    <div class="logo" aria-hidden="true">🌙</div>
-    <h1>Sağlık Takip</h1>
+    <img class="logo-ikon" src="ikon.svg" alt="" width="96" height="96">
+    <h1>Sena Healthcare</h1>
     <p class="soluk">Sadece yetkili Google hesabı girebilir.</p>
     <button id="google-giris" class="ana">Google ile giriş yap</button>
     <p id="giris-hata" class="hata" hidden></p>
@@ -50,6 +53,7 @@
 
   <main>
     <div id="sekme-uyku" class="sekme">
+      <p class="bilgi-notu" role="note"><span aria-hidden="true">ℹ️</span> Burası akıllı bileklik geldiğinde tekrar revize edilecektir.</p>
       <div id="uyarilar"></div>
       <div class="ozet">
         <div class="tas"><span class="etiket">Son gece</span><span id="ozet-son" class="deger">–</span><span id="ozet-son-alt" class="alt"></span></div>

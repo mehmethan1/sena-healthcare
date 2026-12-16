@@ -1,9 +1,13 @@
 {
-  "name": "Sağlık Takip",
-  "short_name": "Sağlık",
+  "name": "Sena Healthcare",
+  "short_name": "Sena Health",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#141414",
-  "theme_color": "#141414",
-  "icons": [{ "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml" }]
+  "theme_color": "#151a3a",
+  "icons": [
+    { "src": "ikon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
 }
