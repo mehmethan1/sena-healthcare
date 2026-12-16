@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://apis.google.com; connect-src https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://saglik-takip-13011.firebaseapp.com https://accounts.google.com; img-src 'self' data:; style-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#141414">
+<title>Sağlık Takip</title>
+<link rel="stylesheet" href="stil.css">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<script type="module" src="app.js"></script>
+</head>
+<body class="gizli">
+
+<section id="ekran-giris" class="ekran merkez" hidden>
+  <div class="kart dar">
+    <div class="logo" aria-hidden="true">🌙</div>
+    <h1>Sağlık Takip</h1>
+    <p class="soluk">Sadece yetkili Google hesabı girebilir.</p>
+    <button id="google-giris" class="ana">Google ile giriş yap</button>
+    <p id="giris-hata" class="hata" hidden></p>
+  </div>
+</section>
+
+<section id="ekran-kilit" class="ekran merkez" hidden>
+  <form id="kilit-form" class="kart dar" autocomplete="off">
+    <div class="logo" aria-hidden="true">🔒</div>
+    <h1 id="kilit-baslik">Kilidi aç</h1>
+    <p id="kilit-aciklama" class="soluk">Verilerin şifreli. Açmak için parolanı yaz.</p>
+    <label>Parola <input id="parola" type="password" required minlength="10" autocomplete="current-password"></label>
+    <label id="parola2-kutu" hidden>Parola (tekrar) <input id="parola2" type="password" minlength="10" autocomplete="new-password"></label>
+    <label class="satir"><input id="hatirla" type="checkbox"> Bu cihazda hatırla</label>
+    <button id="kilit-buton" class="ana" type="submit">Aç</button>
+    <p id="kilit-hata" class="hata" hidden></p>
+    <button id="kilit-cikis" class="bag" type="button">Çıkış yap</button>
+  </form>
+</section>
+
+<section id="ekran-uygulama" class="ekran" hidden>
+  <header class="ust">
+    <nav class="sekmeler" role="tablist">
+      <button role="tab" data-sekme="uyku" aria-selected="true">😴 Uyku</button>
+      <button role="tab" data-sekme="ilac" aria-selected="false">💊 İlaçlar</button>
+      <button role="tab" data-sekme="ayar" aria-selected="false">⚙️</button>
+    </nav>
+  </header>
+
+  <main>
+    <div id="sekme-uyku" class="sekme">
+      <div id="uyarilar"></div>
+      <div class="ozet">
+        <div class="tas"><span class="etiket">Son gece</span><span id="ozet-son" class="deger">–</span><span id="ozet-son-alt" class="alt"></span></div>
+        <div class="tas"><span class="etiket">7 gece ort.</span><span id="ozet-7" class="deger">–</span><span id="ozet-7-alt" class="alt"></span></div>
+      </div>
+
+      <div class="kart">
+        <div class="kart-ust">
+          <h2>Uyku süresi</h2>
+          <div class="secici" role="group" aria-label="Aralık">
+            <button data-aralik="14" aria-pressed="true">14 gün</button>
+            <button data-aralik="30" aria-pressed="false">30 gün</button>
+          </div>
+        </div>
+        <div id="grafik" class="grafik"></div>
+        <div id="ipucu" class="ipucu" hidden></div>
+      </div>
+
+      <form id="uyku-form" class="kart">
+        <h2 id="uyku-form-baslik">Gece ekle</h2>
+        <div class="izgara">
+          <label>Uyandığı gün <input id="u-tarih" type="date" required></label>
+          <label>Yattı <input id="u-yatis" type="time" required></label>
+          <label>Kalktı <input id="u-kalkis" type="time" required></label>
+        </div>
+        <label>Not (isteğe bağlı) <input id="u-not" type="text" maxlength="120" placeholder="ör. gece 2 kez uyandı, başı döndü"></label>
+        <p id="u-sure" class="soluk"></p>
+        <div class="dugmeler">
+          <button class="ana" type="submit">Kaydet</button>
+          <button id="u-iptal" type="button" class="bag" hidden>Vazgeç</button>
+        </div>
+      </form>
+
+      <div class="kart">
+        <h2>Geceler</h2>
+        <ul id="uyku-liste" class="liste"></ul>
+      </div>
+    </div>
+
+    <div id="sekme-ilac" class="sekme" hidden>
+      <div class="kart">
+        <h2>İlaçlar</h2>
+        <p class="soluk kucuk">Hatırlatmalar bilgisayar üzerinden Sena'nın telefonuna gider (bilgisayar 2 günden uzun kapalı kalmamalı).</p>
+        <ul id="ilac-liste" class="liste"></ul>
+      </div>
+      <form id="ilac-form" class="kart">
+        <h2 id="ilac-form-baslik">İlaç ekle</h2>
+        <label>Adı <input id="i-ad" type="text" required maxlength="60" placeholder="ör. B12 vitamini"></label>
+        <label>Doz <input id="i-doz" type="text" maxlength="60" placeholder="ör. 1 tablet"></label>
+        <label>Saatler <input id="i-saatler" type="text" required maxlength="60" placeholder="ör. 09:00, 21:00"></label>
+        <div class="izgara">
+          <label>Başlangıç <input id="i-bas" type="date" required></label>
+          <label>Bitiş <input id="i-bit" type="date"></label>
+          <label>Kaç günde bir <input id="i-aralik" type="number" min="1" max="60" value="1" required></label>
+        </div>
+        <label>Not <input id="i-not" type="text" maxlength="120" placeholder="ör. aç karnına"></label>
+        <div class="dugmeler">
+          <button class="ana" type="submit">Kaydet</button>
+          <button id="i-iptal" type="button" class="bag" hidden>Vazgeç</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="sekme-ayar" class="sekme" hidden>
+      <form id="ayar-form" class="kart">
+        <h2>Uyarı sınırları</h2>
+        <label>Tek gece en az (saat) <input id="a-kisa" type="number" step="0.5" min="1" max="12" required></label>
+        <label>Son 3 gece ortalaması en az (saat) <input id="a-uc" type="number" step="0.5" min="1" max="12" required></label>
+        <label>Haftalık düşüş uyarısı (saat) <input id="a-dusus" type="number" step="0.5" min="0.5" max="6" required></label>
+        <label>Hedef uyku (saat) <input id="a-hedef" type="number" step="0.5" min="4" max="12" required></label>
+        <button class="ana" type="submit">Kaydet</button>
+      </form>
+      <div class="kart">
+        <h2>Güvenlik</h2>
+        <p class="soluk kucuk">Giriş: <span id="hesap"></span></p>
+        <div class="dugmeler dikey">
+          <button id="kilitle" type="button">🔒 Şimdi kilitle</button>
+          <button id="parola-degis" type="button">🔑 Parolayı değiştir</button>
+          <button id="indir" type="button">⬇️ Yedek indir (şifresiz JSON)</button>
+          <button id="cikis" type="button" class="tehlike">Çıkış yap ve bu cihazı unut</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <p id="durum" class="durum" role="status" aria-live="polite"></p>
+</section>
+
+</body>
+</html>
