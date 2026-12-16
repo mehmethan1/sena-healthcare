@@ -275,8 +275,12 @@ function uygulamaAc() {
 document.querySelectorAll('[data-sekme]').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('[data-sekme]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
   for (const s of ['uyku', 'ilac', 'ayar']) $(`sekme-${s}`).hidden = s !== b.dataset.sekme;
+  if (b.dataset.sekme === 'uyku' && S) grafikCiz();
   window.scrollTo(0, 0);
 }));
+
+let boyutZaman;
+window.addEventListener('resize', () => { clearTimeout(boyutZaman); boyutZaman = setTimeout(() => S && grafikCiz(), 150); });
 
 document.querySelectorAll('[data-aralik]').forEach(b => b.addEventListener('click', () => {
   aralik = Number(b.dataset.aralik);
@@ -328,7 +332,7 @@ function ozetCiz() {
 
 function grafikCiz() {
   const kap = $('grafik');
-  const W = 640, H = 230, sol = 30, sag = 10, ust = 14, alt = 26;
+  const W = Math.max(300, Math.round(kap.clientWidth) || 640), H = 220, sol = 28, sag = 6, ust = 16, alt = 24;
   const bugun = new Date(); bugun.setHours(0, 0, 0, 0);
   const gunler = [];
   for (let i = aralik - 1; i >= 0; i--) gunler.push(gunAnahtari(new Date(bugun.getTime() - i * GUN + 12 * SAAT)));
@@ -348,7 +352,7 @@ function grafikCiz() {
   s.append(svg('text', { x: W - sag, y: y(S.ayar.hedef) - 4, 'text-anchor': 'end', class: 'eksen', yazi: `hedef ${S.ayar.hedef} sa` }));
   s.append(svg('line', { x1: sol, x2: W - sag, y1: y(S.ayar.kisaGece), y2: y(S.ayar.kisaGece), class: 'sinir' }));
 
-  const adim = aralik > 14 ? 5 : 2;
+  const adim = aralik > 14 ? (W < 500 ? 7 : 5) : (W < 500 ? 3 : 2);
   gunler.forEach((t, i) => {
     const x = sol + i * bant + bant / 2;
     if ((gunler.length - 1 - i) % adim === 0) {
@@ -370,7 +374,7 @@ function grafikCiz() {
   gunler.forEach((t, i) => {
     if (!veriler[i]) return;
     const hedef = svg('rect', { x: sol + i * bant, y: ust, width: bant, height: H - ust - alt, fill: 'transparent' });
-    const goster = () => ipucuGoster(veriler[i], i, s, kap, sol + i * bant + bant / 2);
+    const goster = () => ipucuGoster(veriler[i], i, s, kap, sol + i * bant + bant / 2, W);
     hedef.addEventListener('pointerenter', goster);
     hedef.addEventListener('pointerdown', goster);
     hedef.addEventListener('pointerleave', ipucuGizle);
@@ -380,7 +384,7 @@ function grafikCiz() {
   ipucuGizle();
 }
 
-function ipucuGoster(g, i, s, kap, xSvg) {
+function ipucuGoster(g, i, s, kap, xSvg, W) {
   s.querySelectorAll('.cubuk').forEach(c => c.classList.toggle('secili', c.dataset.i === String(i)));
   const ip = $('ipucu');
   ip.replaceChildren(
@@ -390,7 +394,7 @@ function ipucuGoster(g, i, s, kap, xSvg) {
     g.not ? el('div', { yazi: g.not }) : null,
   );
   ip.hidden = false;
-  const olcek = kap.clientWidth / 640;
+  const olcek = kap.clientWidth / W;
   const kart = kap.parentElement;
   let x = kap.offsetLeft + xSvg * olcek - ip.offsetWidth / 2;
   x = Math.max(8, Math.min(x, kart.clientWidth - ip.offsetWidth - 8));
